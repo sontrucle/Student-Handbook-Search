@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handbook"
+version = "1.0.0"
+description = "Retrieval, grounding and answer drafting for Student Handbook Search"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=2.22,<3"]
+
+[tool.setuptools]
+packages = ["handbook"]

@@ -1,0 +1,8 @@
+# Public handbook pages to fetch and index alongside the Markdown files in data/handbooks/.
+# Each page is split on its <h1>-<h4> headings; answers link back to the original URL.
+#
+# urls:
+#   - url: https://example.edu/student-handbook
+#     slug: example-handbook
+#     title: Example University Student Handbook
+urls: []
