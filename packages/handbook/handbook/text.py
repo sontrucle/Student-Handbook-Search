@@ -76,6 +76,12 @@ SYNONYMS: dict[str, tuple[str, ...]] = {
     "repair": ("repairs", "maintenance"),
     "broken": ("repair",),
     "disability": ("accommodations",),
+    "essay": ("assignment", "coursework"),
+    "essays": ("assignment", "coursework"),
+    "homework": ("assignment", "coursework"),
+    "thesis": ("degree", "project"),
+    "cost": ("fee", "rent"),
+    "price": ("fee", "rent"),
     "extra": ("accommodations",),
 }
 
