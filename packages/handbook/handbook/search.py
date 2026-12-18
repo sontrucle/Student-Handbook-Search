@@ -45,9 +45,13 @@ class Passage:
 
 
 def fts_query(terms: list[str]) -> str:
-    """OR together quoted prefix terms, so FTS never sees user-supplied syntax."""
-    safe = [t.replace('"', "") for t in terms if t]
-    return " OR ".join(f'"{t}"*' for t in safe)
+    """OR together quoted terms, so FTS never sees user-supplied syntax.
+
+    Terms of four letters or more are prefix-matched ("exam" finds "examination");
+    shorter ones are not, or "re" from "re-sit" would match "report" and "repairs".
+    """
+    safe = [t.replace('"', "") for t in terms]
+    return " OR ".join(f'"{t}"*' if len(t) >= 4 else f'"{t}"' for t in safe if t)
 
 
 def search(

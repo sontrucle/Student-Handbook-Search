@@ -11,7 +11,7 @@ def test_front_matter_and_sections():
 
 
 def test_fts_query_strips_syntax():
-    assert fts_query(['ab"c', "d"]) == '"abc"* OR "d"*'
+    assert fts_query(['ab"cd', "re", ""]) == '"abcd"* OR "re"'
 
 
 def test_search_ranks_heading_match_first(conn):
@@ -27,6 +27,12 @@ def test_search_respects_handbook_filter(conn):
 
 def test_search_ignores_fts_operators(conn):
     assert search(conn, 'NEAR( "exam" OR * -') is not None
+
+
+def test_hyphenated_words_do_not_match_on_fragments(conn):
+    headings = [h.heading for h in search(conn, "re-sit", limit=5)]
+    assert headings[0] == "Re-sit examinations"
+    assert "Reporting a repair" not in headings
 
 
 def test_short_terms_are_not_prefix_matched(conn):
