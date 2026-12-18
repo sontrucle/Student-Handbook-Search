@@ -131,9 +131,12 @@ def expand(terms: list[str]) -> list[str]:
 def stem(word: str) -> str:
     """A deliberately crude stemmer: good enough to match 'registering' with 'registration'."""
     for suffix in ("ations", "ation", "ings", "ing", "ies", "ied", "ions", "ion", "ers", "er",
-                   "ed", "es", "ly", "s"):
+                   "ed", "es", "ly"):
         if len(word) > len(suffix) + 3 and word.endswith(suffix):
             return word[: -len(suffix)]
+    # Plain plurals, also for short words ("fees" -> "fee"), but not "ss" ("class").
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
     return word
 
 
