@@ -101,7 +101,7 @@ def detect_ambiguity(question: str, passages: list[Passage]) -> Ambiguity | None
         stems = stems_of(p.section + " " + p.heading + " " + p.text)
         if not all(_covers(t, stems) for t in terms):
             continue
-        key = (p.doc_slug, p.heading)
+        key = (p.doc_slug, p.section)  # one option per topic
         if key in seen:
             continue
         seen.add(key)
