@@ -1,0 +1,319 @@
+{
+  "summary": {
+    "mode": "extractive",
+    "cases": 38,
+    "correct": 38,
+    "score": 1.0,
+    "answered_with_right_source": "25/25",
+    "declined_unsupported": "10/10",
+    "clarified_ambiguous": "3/3",
+    "unsupported_answers": 0,
+    "median_ms": 2
+  },
+  "rows": [
+    {
+      "expect": "answer",
+      "question": "How do I appeal a grade?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Appealing a grade'",
+      "ms": 8
+    },
+    {
+      "expect": "answer",
+      "question": "What happens if I'm sick on exam day?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Missed exams and illness'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How many times can I retake an exam?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Re-sit examinations'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "When are re-sit exams held?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Re-sit examinations'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How late can I register for an exam?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Registering for an exam'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "Can I use ChatGPT for my assignments?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'What counts as misconduct'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "What are the consequences of plagiarism?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Procedure and consequences'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How is the GPA calculated?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Grade point average'",
+      "ms": 1
+    },
+    {
+      "expect": "answer",
+      "question": "Can I drop a course without it showing on my transcript?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Dropping a course'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "What is the penalty for submitting an assignment late?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Late submission'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "Can I get an extension because I have too much work in other courses?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Extensions'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How do I get extra time on exams for a disability?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Exam accommodations'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "Can I take a break from my studies for a semester?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Leave of absence'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "Can I keep a dog in my dorm room?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Pets'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How long can my boyfriend stay overnight?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Guests and overnight visitors'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "When are quiet hours in residence halls?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Quiet hours'",
+      "ms": 1
+    },
+    {
+      "expect": "answer",
+      "question": "What is the notice period to end my housing contract?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Ending your contract'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "When is the housing application deadline for autumn?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Housing application deadline'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How do I report a broken heater?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Reporting a repair'",
+      "ms": 1
+    },
+    {
+      "expect": "answer",
+      "question": "Are candles allowed in my room?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Fire safety'",
+      "ms": 1
+    },
+    {
+      "expect": "answer",
+      "question": "How many hours can international students work?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Working while studying'",
+      "ms": 1
+    },
+    {
+      "expect": "answer",
+      "question": "Do exchange students get a transcript sent home?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Transcript of records'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How many credits should exchange students take?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Course load for exchange students'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "What documents do I need for a residence permit?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Residence permit'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "Do I need private health insurance?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Health insurance'",
+      "ms": 2
+    },
+    {
+      "expect": "decline",
+      "question": "What is the parking fee on campus?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "Who is the president of the university?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "What's on the cafeteria menu this week?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "What is the minimum GPA to keep my scholarship?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "How much is rent for a single room?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "How do I join the rowing club?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "What is the wifi password in the library?",
+      "status": "declined",
+      "ok": true,
+      "why": "no_match",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "Can I bring my car to campus?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "When does the gym open on Sundays?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "How much does the tuition cost per semester?",
+      "status": "declined",
+      "ok": true,
+      "why": "model_insufficient",
+      "ms": 2
+    },
+    {
+      "expect": "clarify",
+      "question": "When is the deadline?",
+      "status": "clarify",
+      "ok": true,
+      "why": "2 options",
+      "ms": 2
+    },
+    {
+      "expect": "clarify",
+      "question": "What is the deadline?",
+      "status": "clarify",
+      "ok": true,
+      "why": "2 options",
+      "ms": 1
+    },
+    {
+      "expect": "clarify",
+      "question": "How long do I have?",
+      "status": "clarify",
+      "ok": true,
+      "why": "2 options",
+      "ms": 1
+    }
+  ]
+}

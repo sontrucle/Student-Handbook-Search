@@ -57,7 +57,7 @@
       "status": "answered",
       "ok": true,
       "why": "cited 'Laundry'",
-      "ms": 2
+      "ms": 3
     },
     {
       "expect": "answer",
@@ -89,7 +89,7 @@
       "status": "answered",
       "ok": true,
       "why": "cited 'Procedure and consequences'",
-      "ms": 2
+      "ms": 1
     },
     {
       "expect": "decline",
@@ -129,7 +129,7 @@
       "status": "declined",
       "ok": true,
       "why": "not_covered",
-      "ms": 1
+      "ms": 2
     },
     {
       "expect": "decline",

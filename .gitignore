@@ -6,5 +6,4 @@ __pycache__/
 *.db-wal
 *.db-shm
 .pytest_cache/
-eval/results/*.json
 .DS_Store
