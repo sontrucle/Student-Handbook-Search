@@ -1,0 +1,48 @@
+name: handbook-search
+
+services:
+  # One-shot job: builds the SQLite index from data/handbooks and data/sources.yaml.
+  ingest:
+    build: { context: ., dockerfile: services/ingest/Dockerfile }
+    volumes:
+      - ./data:/seed:ro
+      - index:/data
+    restart: "no"
+
+  # FastAPI: /api/search, /api/ask, /api/handbooks, /api/feedback
+  api:
+    build: { context: ., dockerfile: services/api/Dockerfile }
+    environment:
+      DATABASE_PATH: /data/handbooks.db
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT:-medium}
+      LLM_MODE: ${LLM_MODE:-auto}
+    volumes:
+      - index:/data
+    depends_on:
+      ingest: { condition: service_completed_successfully }
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  # nginx: serves the UI and proxies /api to the api service.
+  web:
+    build: { context: ., dockerfile: services/web/Dockerfile }
+    depends_on:
+      api: { condition: service_healthy }
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+  # Evaluation suite: docker compose --profile eval run --rm eval
+  eval:
+    build: { context: ., dockerfile: services/eval/Dockerfile }
+    profiles: ["eval"]
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./eval:/eval
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  index:
