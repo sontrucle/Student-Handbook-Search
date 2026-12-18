@@ -12,7 +12,7 @@ import sqlite3
 import time
 
 from . import guard
-from .draft import Draft, ExtractiveDrafter
+from .draft import Draft, ExtractiveDrafter, missing_quantity
 from .search import IdfTable, Passage, search
 from .text import content_terms
 from .verify import verify
@@ -135,6 +135,15 @@ def _ask(conn, question: str, handbook: str | None, drafter) -> dict:
         return {
             **_decline("unverified", evidence=evidence, related=context),
             "dropped": verdict.dropped,
+            "mode": mode,
+        }
+
+    # 5. "How much / how many" needs an amount, whichever drafter wrote the answer.
+    if missing_quantity(question, [s.text for s in verdict.kept]):
+        return {
+            **_decline("model_insufficient",
+                       detail="The handbooks cover this topic but don't state the amount you asked about.",
+                       evidence=evidence, related=context),
             "mode": mode,
         }
 

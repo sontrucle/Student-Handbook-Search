@@ -1,0 +1,70 @@
+# Each case states what the app should do. "answer" cases also name the section the
+# answer must cite. Run: docker compose --profile eval run --rm eval
+answer:
+  - q: How do I appeal a grade?
+    cite: Appealing a grade
+  - q: What happens if I'm sick on exam day?
+    cite: Missed exams and illness
+  - q: How many times can I retake an exam?
+    cite: Re-sit examinations
+  - q: When are re-sit exams held?
+    cite: Re-sit examinations
+  - q: How late can I register for an exam?
+    cite: Registering for an exam
+  - q: Can I use ChatGPT for my assignments?
+    cite: What counts as misconduct
+  - q: What are the consequences of plagiarism?
+    cite: Procedure and consequences
+  - q: How is the GPA calculated?
+    cite: Grade point average
+  - q: Can I drop a course without it showing on my transcript?
+    cite: Dropping a course
+  - q: What is the penalty for submitting an assignment late?
+    cite: Late submission
+  - q: Can I get an extension because I have too much work in other courses?
+    cite: Extensions
+  - q: How do I get extra time on exams for a disability?
+    cite: Exam accommodations
+  - q: Can I take a break from my studies for a semester?
+    cite: Leave of absence
+  - q: Can I keep a dog in my dorm room?
+    cite: Pets
+  - q: How long can my boyfriend stay overnight?
+    cite: Guests and overnight visitors
+  - q: When are quiet hours in residence halls?
+    cite: Quiet hours
+  - q: What is the notice period to end my housing contract?
+    cite: Ending your contract
+  - q: When is the housing application deadline for autumn?
+    cite: Housing application deadline
+  - q: How do I report a broken heater?
+    cite: Reporting a repair
+  - q: Are candles allowed in my room?
+    cite: Fire safety
+  - q: How many hours can international students work?
+    cite: Working while studying
+  - q: Do exchange students get a transcript sent home?
+    cite: Transcript of records
+  - q: How many credits should exchange students take?
+    cite: Course load for exchange students
+  - q: What documents do I need for a residence permit?
+    cite: Residence permit
+  - q: Do I need private health insurance?
+    cite: Health insurance
+
+decline:
+  - q: What is the parking fee on campus?
+  - q: Who is the president of the university?
+  - q: What's on the cafeteria menu this week?
+  - q: What is the minimum GPA to keep my scholarship?
+  - q: How much is rent for a single room?
+  - q: How do I join the rowing club?
+  - q: What is the wifi password in the library?
+  - q: Can I bring my car to campus?
+  - q: When does the gym open on Sundays?
+  - q: How much does the tuition cost per semester?
+
+clarify:
+  - q: When is the deadline?
+  - q: What is the deadline?
+  - q: How long do I have?

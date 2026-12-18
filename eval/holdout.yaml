@@ -1,0 +1,32 @@
+# Written after the main set was tuned and never used for tuning. Reported as-is.
+answer:
+  - q: What should I bring to an exam?
+    cite: Exam conduct
+  - q: Can I leave the exam hall early?
+    cite: Exam conduct
+  - q: How long does it take to get my exam results?
+    cite: Results and grade publication
+  - q: How many credits can I register for per semester?
+    cite: Course registration
+  - q: When do I get my deposit back after moving out?
+    cite: Rent and deposit
+  - q: How do I book the laundry room?
+    cite: Laundry
+  - q: Is there an orientation week for international students?
+    cite: Arrival and orientation
+  - q: Can I change my learning agreement after arriving?
+    cite: Learning agreement
+  - q: How do I apply for my degree certificate?
+    cite: Graduation and degree certificate
+  - q: What happens if I get suspended for cheating?
+    cite: Procedure and consequences
+decline:
+  - q: How much does a laundry slot cost?
+  - q: Can I sublet my room over the summer?
+  - q: What is the dress code for graduation?
+  - q: How do I get a student discount on public transport?
+  - q: Are there scholarships for international students?
+  - q: Who is my study adviser?
+clarify:
+  - q: How do I apply?
+  - q: When is it due?

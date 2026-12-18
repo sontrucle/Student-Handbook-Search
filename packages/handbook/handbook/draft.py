@@ -36,7 +36,10 @@ COUNT_A = re.compile(
     r"twice|no limit|unlimited)\b",
     re.I,
 )
-MONEY_A = re.compile(r"\d|[$€£]|\b(free|no charge|no fee|sek|eur|usd)\b", re.I)
+MONEY_A = re.compile(
+    r"[$€£]|\d[\d,.]*\s*(sek|kr|kronor|eur|euros?|usd|dollars?)\b|\b(sek|eur|usd)\s*\d|\bfree\b|\bno (charge|fee)\b",
+    re.I,
+)
 
 
 def missing_quantity(question: str, picked: list[str]) -> bool:
@@ -86,8 +89,6 @@ class ExtractiveDrafter:
             key=lambda x: -x[0],
         )[: self.MAX_SENTENCES]
         picked.sort(key=lambda x: (x[1], x[2]))
-        if missing_quantity(question, [x[3] for x in picked]):
-            return Draft("insufficient", note="The handbooks cover this topic but do not state an amount.")
         return Draft(
             "answered",
             [Sentence(text=s, citations=[pi + 1]) for _, pi, _, s in picked],

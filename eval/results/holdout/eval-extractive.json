@@ -1,0 +1,159 @@
+{
+  "summary": {
+    "mode": "extractive",
+    "cases": 18,
+    "correct": 15,
+    "score": 0.833,
+    "answered_with_right_source": "8/10",
+    "declined_unsupported": "5/6",
+    "clarified_ambiguous": "2/2",
+    "unsupported_answers": 1,
+    "median_ms": 2
+  },
+  "rows": [
+    {
+      "expect": "answer",
+      "question": "What should I bring to an exam?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Exam conduct'",
+      "ms": 7
+    },
+    {
+      "expect": "answer",
+      "question": "Can I leave the exam hall early?",
+      "status": "declined",
+      "ok": false,
+      "why": "expected an answer, got declined (not_covered)",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How long does it take to get my exam results?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Results and grade publication'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How many credits can I register for per semester?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Course registration'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "When do I get my deposit back after moving out?",
+      "status": "declined",
+      "ok": false,
+      "why": "expected an answer, got declined (not_covered)",
+      "ms": 1
+    },
+    {
+      "expect": "answer",
+      "question": "How do I book the laundry room?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Laundry'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "Is there an orientation week for international students?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Arrival and orientation'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "Can I change my learning agreement after arriving?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Learning agreement'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "How do I apply for my degree certificate?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Graduation and degree certificate'",
+      "ms": 2
+    },
+    {
+      "expect": "answer",
+      "question": "What happens if I get suspended for cheating?",
+      "status": "answered",
+      "ok": true,
+      "why": "cited 'Procedure and consequences'",
+      "ms": 2
+    },
+    {
+      "expect": "decline",
+      "question": "How much does a laundry slot cost?",
+      "status": "declined",
+      "ok": true,
+      "why": "model_insufficient",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "Can I sublet my room over the summer?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "What is the dress code for graduation?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "How do I get a student discount on public transport?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "Are there scholarships for international students?",
+      "status": "declined",
+      "ok": true,
+      "why": "not_covered",
+      "ms": 1
+    },
+    {
+      "expect": "decline",
+      "question": "Who is my study adviser?",
+      "status": "answered",
+      "ok": false,
+      "why": "answered a question the handbooks don't support: Students who complete fewer than 30 credits in an academic year are contacted by a study a",
+      "ms": 1
+    },
+    {
+      "expect": "clarify",
+      "question": "How do I apply?",
+      "status": "clarify",
+      "ok": true,
+      "why": "4 options",
+      "ms": 1
+    },
+    {
+      "expect": "clarify",
+      "question": "When is it due?",
+      "status": "clarify",
+      "ok": true,
+      "why": "2 options",
+      "ms": 1
+    }
+  ]
+}

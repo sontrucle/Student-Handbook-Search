@@ -95,9 +95,11 @@ class IdfTable:
         self._cache: dict[str, float] = {}
 
     def df(self, term: str) -> int:
-        q = fts_query([term])
-        if not q:
+        # Short terms are matched exactly: as a prefix, "car" would also count "care".
+        term = term.replace('"', "")
+        if not term:
             return 0
+        q = f'"{term}"' if len(term) <= 4 else f'"{term}"*'
         return self.conn.execute(
             "SELECT count(*) FROM chunks_fts WHERE chunks_fts MATCH ?", (q,)
         ).fetchone()[0]
