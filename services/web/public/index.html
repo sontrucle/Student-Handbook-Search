@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Handbook Search</title>
+  <meta name="description" content="Ask a question, get an answer that cites the handbook, or an honest “I can’t answer that”." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("shs-theme");
+      if (t) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" data-link aria-label="Student Handbook Search home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark" /></svg>
+      <span>Handbook Search</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="/" data-link>Ask</a>
+      <a href="/handbooks" data-link>Handbooks</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="mode-pill" id="mode-pill" hidden></span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Ask / search view -->
+    <section id="view-ask" class="view">
+      <div class="hero" id="hero">
+        <h1 class="hero-title">Ask the handbook.</h1>
+        <p class="hero-sub">Answers come with the exact section they’re from. If the handbooks don’t say, you’ll be told so instead of getting a guess.</p>
+      </div>
+
+      <form class="askbar" id="ask-form" role="search" autocomplete="off">
+        <label class="sr-only" for="q">Your question</label>
+        <svg class="askbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/></svg>
+        <input id="q" name="q" type="text" placeholder="e.g. How do I appeal a grade?" maxlength="500" enterkeyhint="search" />
+        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        <button class="btn-primary" type="submit" id="ask-btn">
+          <span class="btn-label">Ask</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div class="controls">
+        <div class="segmented" role="radiogroup" aria-label="Result type">
+          <button type="button" role="radio" aria-checked="true" data-mode="answer">Answer</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="search">Search sections</button>
+        </div>
+        <div class="chips" id="handbook-filter" role="radiogroup" aria-label="Limit to handbook"></div>
+      </div>
+
+      <div id="starter" class="starter">
+        <div class="starter-col">
+          <h2 class="eyebrow">Try asking</h2>
+          <ul class="suggestions" id="suggestions"></ul>
+        </div>
+        <div class="starter-col" id="recent-col" hidden>
+          <h2 class="eyebrow">Recent <button type="button" class="link-btn" id="clear-recent">Clear</button></h2>
+          <ul class="recent" id="recent"></ul>
+        </div>
+      </div>
+
+      <div id="results" class="results" aria-live="polite" aria-busy="false"></div>
+    </section>
+
+    <!-- Handbook list -->
+    <section id="view-handbooks" class="view" hidden>
+      <div class="page-head">
+        <h1>Handbooks</h1>
+        <p class="muted" id="hb-summary">Everything the answers are drawn from.</p>
+      </div>
+      <div class="hb-grid" id="hb-grid"></div>
+    </section>
+
+    <!-- Reader -->
+    <section id="view-read" class="view" hidden>
+      <div class="reader">
+        <aside class="toc" aria-label="Sections">
+          <a href="#" class="back-link" id="reader-back">← Back to answer</a>
+          <p class="eyebrow" id="reader-doc-meta"></p>
+          <nav id="toc"></nav>
+        </aside>
+        <article class="doc" id="doc"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Answers are drawn only from the indexed handbooks. Always check the linked source before acting on a deadline.</span>
+    <span class="footer-keys"><kbd>/</kbd> search · <kbd>Esc</kbd> clear</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- Drawer for reading a cited passage without leaving the answer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title" role="dialog">
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow" id="drawer-doc"></p>
+        <h2 id="drawer-title"></h2>
+      </div>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="drawer-body"></div>
+    <footer class="drawer-foot">
+      <a class="btn-ghost" id="drawer-open" href="#" data-link>Open in handbook →</a>
+    </footer>
+  </aside>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32">
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
+      <path d="M8 9.5c2.6-.9 5.2-.6 8 1v13c-2.8-1.6-5.4-1.9-8-1z" fill="#fff" opacity=".95"/>
+      <path d="M24 9.5c-2.6-.9-5.2-.6-8 1v13c2.8-1.6 5.4-1.9 8-1z" fill="#fff" opacity=".7"/>
+      <circle cx="22.5" cy="20.5" r="3.2" fill="none" stroke="var(--accent-ink)" stroke-width="1.8"/>
+      <path d="m24.8 22.8 2.2 2.2" stroke="var(--accent-ink)" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
